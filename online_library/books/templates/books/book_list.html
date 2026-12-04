@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Каталог книг{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Каталог книг</h1>
+  <p>Читайте, добавляйте и находите книги в нашей онлайн-библиотеке.</p>
+</section>
+
+<section class="grid">
+  {% for book in books %}
+    <article class="card">
+      <a href="{% url 'book_detail' book.pk %}">
+        {% if book.cover %}
+          <img src="{{ book.cover.url }}" alt="Обложка: {{ book.title }}">
+        {% else %}
+          <div class="no-cover">📖</div>
+        {% endif %}
+        <div class="card-body">
+          <h3>{{ book.title }}</h3>
+          <p class="muted">{{ book.author.name }}</p>
+          <p>{% for c in book.categories.all %}<span class="tag">{{ c.name }}</span>{% endfor %}</p>
+        </div>
+      </a>
+    </article>
+  {% empty %}
+    <p class="muted">Книг пока нет.
+      {% if user.is_authenticated %}<a href="{% url 'book_create' %}">Добавьте первую!</a>{% endif %}
+    </p>
+  {% endfor %}
+</section>
+{% endblock %}

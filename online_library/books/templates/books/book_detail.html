@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<article class="detail">
+  <div class="detail-cover">
+    {% if book.cover %}
+      <img src="{{ book.cover.url }}" alt="Обложка: {{ book.title }}">
+    {% else %}
+      <div class="no-cover big">📖</div>
+    {% endif %}
+  </div>
+  <div class="detail-info">
+    <h1>{{ book.title }}</h1>
+    <p class="muted">Автор: <strong>{{ book.author.name }}</strong></p>
+    <p>{% for c in book.categories.all %}<span class="tag">{{ c.name }}</span>{% empty %}<span class="muted">Без категории</span>{% endfor %}</p>
+    <p>{{ book.description|default:"Описание отсутствует."|linebreaksbr }}</p>
+    <p class="muted">Добавлена: {{ book.created_at|date:"d.m.Y" }}</p>
+    <div class="actions">
+      <a class="btn btn-light" href="{% url 'book_list' %}">← Назад</a>
+      {% if user.is_authenticated %}
+        <a class="btn" href="{% url 'book_update' book.pk %}">Редактировать</a>
+        <a class="btn btn-danger" href="{% url 'book_delete' book.pk %}">Удалить</a>
+      {% endif %}
+    </div>
+  </div>
+</article>
+{% endblock %}

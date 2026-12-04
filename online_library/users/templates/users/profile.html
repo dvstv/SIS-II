@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Личный кабинет{% endblock %}
+{% block content %}
+<div class="form-box">
+  <h1>Добро пожаловать, {{ user.username }}!</h1>
+  <ul class="profile-list">
+    <li><strong>Имя пользователя:</strong> {{ user.username }}</li>
+    <li><strong>E-mail:</strong> {{ user.email|default:"не указан" }}</li>
+    <li><strong>Дата регистрации:</strong> {{ user.date_joined|date:"d.m.Y" }}</li>
+  </ul>
+  <a class="btn" href="{% url 'book_create' %}">Добавить книгу</a>
+  <a class="btn btn-light" href="{% url 'book_list' %}">К каталогу</a>
+</div>
+{% endblock %}

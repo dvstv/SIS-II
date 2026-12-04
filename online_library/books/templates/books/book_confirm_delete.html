@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Удаление книги{% endblock %}
+{% block content %}
+<div class="form-box">
+  <h1>Удалить книгу?</h1>
+  <p>Вы действительно хотите удалить «<strong>{{ book.title }}</strong>»?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">Да, удалить</button>
+    <a class="btn btn-light" href="{% url 'book_detail' book.pk %}">Отмена</a>
+  </form>
+</div>
+{% endblock %}
